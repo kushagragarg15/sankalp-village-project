@@ -25,6 +25,9 @@ const server = app.listen(PORT, () => {
   logger.info({ port: PORT, env: process.env.NODE_ENV }, `Server running in ${process.env.NODE_ENV} mode on port ${PORT}`);
 });
 
+// "Ask Saakshi" on Telegram — only runs when TELEGRAM_BOT_TOKEN is set.
+require('./services/telegramBot').startTelegramBot();
+
 // Handle unhandled promise rejections
 process.on('unhandledRejection', (err) => {
   logger.fatal({ err }, 'Unhandled promise rejection');

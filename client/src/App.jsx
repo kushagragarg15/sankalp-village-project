@@ -9,6 +9,7 @@ import LoadingState from './components/LoadingState';
 // everything else is split out so the first paint does not carry recharts or
 // every admin screen along with it.
 import Login from './pages/Login';
+import TelegramButton from './components/TelegramButton';
 import Dashboard from './pages/Dashboard';
 import VolunteerSessions from './pages/VolunteerSessions';
 import AttendancePage from './pages/AttendancePage';
@@ -90,6 +91,7 @@ function App() {
                 <Route path="/" element={<Navigate to="/dashboard" replace />} />
                 <Route path="*" element={<Navigate to="/dashboard" replace />} />
               </Routes>
+              <TelegramButton />
             </Suspense>
           </SessionsProvider>
         </ToastProvider>
